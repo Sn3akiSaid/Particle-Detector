@@ -1,4 +1,6 @@
-// PHYS 30762 Programming in C++
+// Written by: Aleksandar Taragoshev
+// Student ID: 10630459
+// PHYS30762 POOP in C++
 // Assignment 3
 // Practice with C++ classes and their interactions
 
@@ -6,52 +8,28 @@
 #include<string>
 #include<vector>
 #include<cmath>
-
+#include"particle.h"
 using std::string;
 
-// test test test
-
-// Beginning of particle class
-class particle
-{
-private:
-  string particle_name;
-  double rest_mass;
-  double charge;
-  double velocity;
-  const double speed_of_light = 2.99792458e8;
-  double particle_beta_value = velocity / speed_of_light; // Put this in range of 0-1?
-
-
-public:
-  // Constructors
-  // Here you need a default constructor, and a parameterised constructor
-  particle() = default ;
-  particle(double mass_in, double charge_in, double velocity_in) : rest_mass{mass_in}, velocity{velocity_in}, charge{charge_in} {}
-
-  // Destructor
-  ~particle(){std::cout<<"DESTROY"<<std::endl;}
-
-  // Getter functions (accessors) to 
-  // This should include function returning beta value 
-
-  // Setter functions, to change value of data members
-  // Make sure you check input validity before changing something
-  // Hint: you can use the input checking functions you used in assignment 1
-
-  // Function to print info about a particle
-  void print_data();
-
-};
-
 // Implementation of print_data function goes here
-
-// End of particle class and associated member functions
-
+void particle::print_data()
+{
+  std::cout.precision(8);
+  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=["<<type<<","
+                                                                      <<mass<<","
+                                                                      <<beta<<","
+                                                                      <<gamma<<","
+                                                                      <<momentum<<","
+                                                                      <<energy<<"]"<<std::endl;
+  return;
+};
 // Beginning of detector class
-class detector
+class detector//_tracker
 {
   private:
+  string type; //Tracker, Calorimeter, Muon Chamber
+  bool status; // On/Off
+  
   
   public:
 
@@ -69,10 +47,23 @@ class detector
 // Main program
 int main()
 {
-  particle electron;
-  particle muon;
+  particle electron("electron",0.511,-1,1.e6);
+  particle muon("muon",105.7,-1,1.e8);
+
+  electron.print_data();
+  muon.print_data();
+  // std::cout<<electron<<std::endl;
+  // std::cout<<1000000/2.99792458e8<<std::endl;
+  // electron rest mass 0.511 MeV/c² 
+  // particle electron2;
+  // particle positron;
+  // particle muon1;
+  // particle muon2;
+  // particle muon3;
+  // particle muon4;
+  // particle antimuon;
+  // muon rest mass 105.7 MeV/c²
   // Create the following particles: 
-  // two electrons, four muons, one antielectron, one antimuon
   // Use the parameterised constructor
 
   // Print out the data from all the particles (put them in a vector)
