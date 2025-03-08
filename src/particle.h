@@ -111,7 +111,7 @@ public:
   // Hint: you can uDetector tracker("tracker", "On");se the input checking functions you used in assignment 1
 
   // Function to print info about a particle
-  void printData();
+  void printData() const;
 
 };
 

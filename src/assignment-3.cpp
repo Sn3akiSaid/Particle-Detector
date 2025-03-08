@@ -13,15 +13,15 @@ using std::string;
 using std::vector;
 
 // Implementation of print_data function goes here
-void Particle::printData()
+void Particle::printData() const
 {
   std::cout.precision(8);
-  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=["<<particleType<<", "
-                                                                      <<mass<<", "
-                                                                      <<beta<<", "
-                                                                      <<gamma<<", "
-                                                                      <<momentum<<", "
-                                                                      <<energy<<"]"<<std::endl;
+  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=[ "<<particleType<<" , "
+                                                                      <<mass<<" , "
+                                                                      <<beta<<" , "
+                                                                      <<gamma<<" , "
+                                                                      <<momentum<<" , "
+                                                                      <<energy<<" ]"<<std::endl;
   return;
 };
 // Beginning of detector class
@@ -123,17 +123,16 @@ class Detector//_tracker
 // Main program
 int main()
 {
-  Particle electron1("electron",0.511,-1,1.e6);
-  Particle electron2("electron",0.511,-1,1.1231e5);
-  Particle antiElectron("anti-electron",0.511,+1,1.e6);
-  Particle muon("muon",105.7,-1,1.e8);
-  Particle antiMuon("anti-muon",105.7,+1,1.e8);
-  electron2.printData();
-  muon.printData();
-
-
   std::vector<Particle> particles;
+  particles.reserve(8);
+  particles.emplace_back("electron", 0.511,-1,1.e6);
+  particles.emplace_back("electron", 0.511,-1,1.1231e5);
+  particles.emplace_back("anti-electron", 0.511,+1,1.e6);
+  particles.emplace_back("muon",105.7,-1,1.e8);
+  particles.emplace_back("anti-muon",105.7,+1,1.e8);
 
+  std::cout << "\n=== Particle Data ===" << std::endl;
+  for (const auto &p : particles) {p.printData();}
   Detector tracker("tracker");
   tracker.turnOn();
   tracker.printInfo();
