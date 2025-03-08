@@ -84,7 +84,26 @@ public:
   double getEnergy() const {return energy;}
 
   // Setter functions, to change value of data members
-  
+  void setParticleType(const string &pType) {particleType = pType;}
+  void setMass(double m)
+  {
+    if (m<0)
+    {
+      throw std::invalid_argument("Mass cannot be negative.");
+    }
+    mass - m;
+    updateCalculations();
+  }
+  void setCharge(double c) {charge = c;}
+  void setVelocity(double v)
+  {
+    if (v < 0 || v > speedOfLight)
+    {
+      throw std::out_of_range("Velocity seems to be out of acceptable range. Must be between 0 and speed of light (2.99792458*10^8 m/s).");
+    }
+    velocity = v;
+    updateCalculations();
+  }
   // Make sure you check input validity before changing something
   // Hint: you can uDetector tracker("tracker", "On");se the input checking functions you used in assignment 1
 
