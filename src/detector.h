@@ -25,7 +25,8 @@ class Detector//_tracker
                                  isOn(false),
                                  countDetected(0){}
 
-  ~Detector(){std::cout<<"Destroying " <<detectorType<< " detector." <<std::endl;}
+//   ~Detector(){std::cout<<"Destroying " <<detectorType<< " detector." <<std::endl;}
+  ~Detector(){}
 
   // Setters
   void turnOn() {isOn = true;}

@@ -28,6 +28,9 @@ private:
   double momentum{0.0};
   double energy{0.0};
   
+  // Check for antiparticle
+  bool isAntiparticle{false};
+
   // Update member functions and check for valid beta/velocity value
   void updateCalculations()
   {
@@ -48,7 +51,8 @@ public:
   Particle() : particleType{"Ghost"},
                mass{0.0},
                charge{0.0},
-               velocity{0.0}
+               velocity{0.0},
+               isAntiparticle{false}
                {
                 updateCalculations();
 
@@ -62,21 +66,24 @@ public:
   Particle(const string &pType,
            double massIn,
            double chargeIn,
-           double velocityIn) : 
+           double velocityIn,
+           bool isAntiparticleIn = false) : 
            particleType{pType},
            mass{massIn},
            charge{chargeIn},
-           velocity{velocityIn}
+           velocity{velocityIn},
+           isAntiparticle{isAntiparticleIn}
            //Calculated data.  
            {updateCalculations();}
   
   // Destructor
-  ~Particle(){std::cout<< "Destroying "<< particleType <<std::endl;}
+  // ~Particle(){std::cout<< "Destroying "<< particleType <<std::endl;}
+  ~Particle(){}
 
   // Getter functions
-  string getParticleType() const {return particleType;}
+  string getParticleType() const {return isAntiparticle ? "anti-" + particleType : particleType;}
   double getMass() const {return mass;}
-  double getCharge() const {return charge;}
+  double getCharge() const {return isAntiparticle ? -charge : charge;}
   double getVelocity() const {return velocity;}
   double getBeta() const {return beta;}
   double getGamma() const {return gamma;}

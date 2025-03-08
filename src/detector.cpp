@@ -9,9 +9,9 @@ using std::vector;
 
 void Detector::printInfo() const
   {
-    std::cout << "Detector type: " << detectorType <<std::endl;
-    std::cout << "Status: " << (isOn ? "On" : "Off") <<std::endl;
-    std::cout << "Particles detected: " << countDetected <<std::endl;
+    std::cout << "Detector type: " << detectorType << "\n" <<std::endl;
+    std::cout << "Status: " << (isOn ? "On" : "Off") << "\n" <<std::endl;
+    std::cout << "Particles detected: " << countDetected << "\n" <<std::endl;
   }
 
   int Detector::detectParticle(const Particle &particle)
