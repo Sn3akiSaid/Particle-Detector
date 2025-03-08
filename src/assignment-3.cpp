@@ -13,14 +13,14 @@ using std::string;
 using std::vector;
 
 // Implementation of print_data function goes here
-void Particle::print_data()
+void Particle::printData()
 {
   std::cout.precision(8);
-  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=["<<type<<","
-                                                                      <<mass<<","
-                                                                      <<beta<<","
-                                                                      <<gamma<<","
-                                                                      <<momentum<<","
+  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=["<<particleType<<", "
+                                                                      <<mass<<", "
+                                                                      <<beta<<", "
+                                                                      <<gamma<<", "
+                                                                      <<momentum<<", "
                                                                       <<energy<<"]"<<std::endl;
   return;
 };
@@ -61,6 +61,38 @@ class Detector//_tracker
     std::cout << "Particles detected: " << countDetected <<std::endl;
   }
 
+  int detectParticle(const Particle &particle)
+  {
+    if (!isOn) {return 0;}
+    string particleType = particle.getParticleType();
+    bool isDetected = false;
+
+    if (detectorType == "tracker")
+    {
+      if (particleType == "electron" || particleType == "anti-electron" ||
+          particleType == "muon" || particleType == "anti-muon")
+        {isDetected = true;}
+    }
+    else if (detectorType == "calorimeter")
+    {
+      if (particleType == "elecron" || particleType == "anti-electron")
+        {isDetected = true;}
+    }
+    else if (detectorType == "muon chamber")
+    {
+      if (particleType == "muon" || particleType == "anti-muon")
+        {isDetected = true;}
+    }
+
+    if (isDetected)
+    {
+      std::cout << particleType << " was detected" << std::endl;
+      countDetected++;
+      return 1;
+    }
+    return 0;
+  }
+
 
 
   // string getType() const {return type;}
@@ -91,14 +123,19 @@ class Detector//_tracker
 // Main program
 int main()
 {
-  Particle electron("electron",0.511,-1,1.e6);
+  Particle electron1("electron",0.511,-1,1.e6);
+  Particle electron2("electron",0.511,-1,1.1231e5);
+  Particle antiElectron("anti-electron",0.511,+1,1.e6);
   Particle muon("muon",105.7,-1,1.e8);
+  Particle antiMuon("anti-muon",105.7,+1,1.e8);
+  electron2.printData();
+  muon.printData();
 
-  electron.print_data();
-  muon.print_data();
+
+  std::vector<Particle> particles;
 
   Detector tracker("tracker");
-  tracker.turnOff();
+  tracker.turnOn();
   tracker.printInfo();
   // std::cout<<electron<<std::endl;
   // std::cout<<1000000/2.99792458e8<<std::endl;

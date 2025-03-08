@@ -18,6 +18,8 @@ private:
   double charge{0.0}; // [e]
   double velocity{0.0}; // [m/s]
   // Constants
+  // Static constexpr makes speedoflight class-wide constant
+  // ensures value computed during compilation
   static constexpr double speedOfLight = 2.99792458e8;
 
   // Calculated members
@@ -58,7 +60,7 @@ public:
                           << ", energy= " << energy << std::endl;
                }
 //   parameterized constructor
-  Particle(string &pType,
+  Particle(const string &pType,
            double massIn,
            double chargeIn,
            double velocityIn) : 
@@ -77,7 +79,8 @@ public:
   // This should include function returning beta value 
   string getParticleType() const {return particleType;}
   double getMass() const {return mass;}
-  double getCharge() const {return velocity;}
+  double getCharge() const {return charge;}
+  double getVelocity() const {return velocity;}
   double getBeta() const {return beta;}
   double getGamma() const {return gamma;}
   double getMomentum() const {return momentum;}
