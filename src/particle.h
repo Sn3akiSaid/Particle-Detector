@@ -7,14 +7,19 @@
 #include<cmath>
 using std::string;
 
-class particle
+class Particle
 {
 private:
+
+  // Input members
   string type {"Ghost"};
   double mass{0.0};
   double charge{0.0};
   double velocity{0.0};
+  // Constants
   const double speed_of_light = 2.99792458e8;
+
+  // Calculated members
   double beta{0.0}; // Put this in range of 0-1?
   double gamma{0.0};
   double momentum{0.0};
@@ -28,7 +33,7 @@ public:
 // default constructor
   // particle() = default ;
 //   parameterized constructor
-  particle(string particle_type,
+  Particle(string particle_type,
            double mass_in,
            double charge_in,
            double velocity_in) : 
@@ -42,12 +47,10 @@ public:
            momentum{gamma*mass*velocity},
            energy{sqrt(pow(mass,2)+pow(momentum,2))}{};
   
-  particle(){std::cout<< beta<<gamma<<momentum<<energy<< std::endl;}
+  Particle(){std::cout<< beta<<gamma<<momentum<<energy<< std::endl;}
   // Destructor
-  ~particle(){std::cout<< "Destroying "<< type <<std::endl;}
+  ~Particle(){std::cout<< "Destroying "<< type <<std::endl;}
 
-  // particle_beta_value{velocity / speed_of_light},
-          //  gamma{1 / (sqrt(1-pow(particle_beta_value,2)))},
   // Getter functions (accessors) to 
   // This should include function returning beta value 
 

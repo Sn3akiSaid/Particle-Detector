@@ -10,9 +10,10 @@
 #include<cmath>
 #include"particle.h"
 using std::string;
+using std::vector;
 
 // Implementation of print_data function goes here
-void particle::print_data()
+void Particle::print_data()
 {
   std::cout.precision(8);
   std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=["<<type<<","
@@ -24,17 +25,24 @@ void particle::print_data()
   return;
 };
 // Beginning of detector class
-class detector//_tracker
+class Detector//_tracker
 {
   private:
   string type; //Tracker, Calorimeter, Muon Chamber
   bool status; // On/Off
-  
+  int particle_count {0};
+  vector<string> detected_particles;
   
   public:
+  Detector()=default;
+  Detector(string detector_type, bool initial_status = true):
+           type{detector_type},
+           status{initial_status}
+           {};
+  ~Detector(){std::cout<<"Turn " <<type<< " detector off." <<std::endl;}
 
 };
-// Functionalities needed, in addition to constructor/destructor/setters/getters (see slides on BB):
+// Functionalities needed, in addition to /setters/getters (see slides on BB):
 // - write a function that takes a particle 
 //   and returns a bool and a print-out on whether this type of detector detected the particle
 //   depending on the detector/particle combination (see slides on BB)
@@ -47,11 +55,13 @@ class detector//_tracker
 // Main program
 int main()
 {
-  particle electron("electron",0.511,-1,1.e6);
-  particle muon("muon",105.7,-1,1.e8);
+  Particle electron("electron",0.511,-1,1.e6);
+  Particle muon("muon",105.7,-1,1.e8);
 
   electron.print_data();
   muon.print_data();
+
+  Detector tracker("tracker", true);
   // std::cout<<electron<<std::endl;
   // std::cout<<1000000/2.99792458e8<<std::endl;
   // electron rest mass 0.511 MeV/c² 
