@@ -43,9 +43,8 @@ private:
 
 public:
   // Constructors
-  // Here you need a default constructor, and a parameterised constructor
-//   void set_type(const string &ptype)
-// default constructor
+
+  // Default constructor
   Particle() : particleType{"Ghost"},
                mass{0.0},
                charge{0.0},
@@ -59,7 +58,7 @@ public:
                           << ", momentum" << momentum
                           << ", energy= " << energy << std::endl;
                }
-//   parameterized constructor
+  // Parameterized constructor
   Particle(const string &pType,
            double massIn,
            double chargeIn,
@@ -71,12 +70,10 @@ public:
            //Calculated data.  
            {updateCalculations();}
   
-  // (){std::cout<< beta<<gamma<<momentum<<energy<< std::endl;}
   // Destructor
   ~Particle(){std::cout<< "Destroying "<< particleType <<std::endl;}
 
-  // Getter functions (accessors) to 
-  // This should include function returning beta value 
+  // Getter functions
   string getParticleType() const {return particleType;}
   double getMass() const {return mass;}
   double getCharge() const {return charge;}
@@ -86,7 +83,7 @@ public:
   double getMomentum() const {return momentum;}
   double getEnergy() const {return energy;}
 
-  // Setter functions, to change value of data members
+  // Setter functions
   void setParticleType(const string &pType) {particleType = pType;}
   void setMass(double m)
   {
