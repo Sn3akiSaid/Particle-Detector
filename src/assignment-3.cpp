@@ -28,19 +28,55 @@ void Particle::print_data()
 class Detector//_tracker
 {
   private:
-  string type; //Tracker, Calorimeter, Muon Chamber
-  bool status; // On/Off
-  int particle_count {0};
-  vector<string> detected_particles;
+
+  string detectorType; //Tracker, Calorimeter, Muon Chamber
+  bool isOn; // On/Off
+  int countDetected;
+  // vector<string> detected_particles;
   
   public:
-  Detector()=default;
-  Detector(string detector_type, bool initial_status = true):
-           type{detector_type},
-           status{initial_status}
-           {};
-  ~Detector(){std::cout<<"Turn " <<type<< " detector off." <<std::endl;}
+  // Default constructor
+  Detector() : detectorType(""), isOn(false), countDetected(0){}
+  // Parameterized constructor
+  Detector(const string &type) : detectorType{type}, 
+                                 isOn(false),
+                                 countDetected(0){}
 
+  ~Detector(){std::cout<<"Destroying " <<detectorType<< " detector." <<std::endl;}
+
+  // Setters
+  void turnOn() {isOn = true;}
+
+  void turnOff() {isOn = false;}
+
+  // Getters
+  string getDetectorType() const {return detectorType;}
+
+  int getCountsDetected() const {return countDetected;}
+
+  void printInfo() const
+  {
+    std::cout << "Detector type: " << detectorType <<std::endl;
+    std::cout << "Status: " << (isOn ? "On" : "Off") <<std::endl;
+    std::cout << "Particles detected: " << countDetected <<std::endl;
+  }
+
+
+
+  // string getType() const {return type;}
+  // bool getStatus() const {return status;}
+  // void setStatus(bool new_status) {status = new_status;}
+
+  // bool detect(const Particle& p)
+  // {
+  //   if (!status)
+  //   {
+  //     std::cout<< "Detector " << type << " is off. Cannot detect particles" <<std::endl;
+  //     return false;
+  //   }
+  //   bool detected = false;
+  //   string particle_type = p.getType();
+  // }
 };
 // Functionalities needed, in addition to /setters/getters (see slides on BB):
 // - write a function that takes a particle 
@@ -61,7 +97,9 @@ int main()
   electron.print_data();
   muon.print_data();
 
-  Detector tracker("tracker", true);
+  Detector tracker("tracker");
+  tracker.turnOff();
+  tracker.printInfo();
   // std::cout<<electron<<std::endl;
   // std::cout<<1000000/2.99792458e8<<std::endl;
   // electron rest mass 0.511 MeV/c² 
