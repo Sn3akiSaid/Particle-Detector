@@ -52,20 +52,13 @@ int main()
   // Add muons and anti-muons
   addParticles(particles, "muon", 105.7, -1, muonVelocities, antiMuonVelocities);
 
-  // particles.emplace_back("electron", 0.511,-1,1.e6);
-  // particles.emplace_back("electron", 0.511,-1,1.1231e5);
-  // particles.emplace_back("anti-electron", 0.511,+1,1.e6);
-  // particles.emplace_back("muon",105.7,-1,1.e8);
-  // particles.emplace_back("anti-muon",105.7,+1,1.e8);
-  // Print out the data from all the particles
-
   std::cout << "\n=== Particle Data ===" << std::endl;
   for (const auto &p : particles) {p.printData();}
 
   // Initialize and Activate detectors
-  Detector tracker("tracker");
-  Detector calorimeter("calorimeter");
-  Detector muonChamber("muon chamber");
+  Detector tracker("Tracker");
+  Detector calorimeter("Calorimeter");
+  Detector muonChamber("Muon chamber");
 
   tracker.turnOn();
   calorimeter.turnOn();
@@ -74,16 +67,16 @@ int main()
   // tracker.printInfo();
 
   // Pass the list of particles into each detector
-  std::cout <<"\n --- Tracker --- " <<std::endl;
+  std::cout <<"\n--- Tracker --- \n" <<std::endl;
   for (const auto &p : particles) {tracker.detectParticle(p);}
 
-  std::cout <<"\n --- Calorimeter --- " <<std::endl;
+  std::cout <<"\n--- Calorimeter --- \n" <<std::endl;
   for (const auto &p : particles) {calorimeter.detectParticle(p);}
 
-  std::cout <<"\n --- Muon Chamber --- " <<std::endl;
+  std::cout <<"\n--- Muon Chamber --- \n" <<std::endl;
   for (const auto &p : particles) {muonChamber.detectParticle(p);}
   // Print a summary of how many particles were detected
-  std::cout << "\n === Detector Summary === \n" << std::endl;
+  std::cout << "\n=== Detector Summary === " << std::endl;
   tracker.printInfo();
   calorimeter.printInfo();
   muonChamber.printInfo();

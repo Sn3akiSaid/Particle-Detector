@@ -1,16 +1,13 @@
 #include<iostream>
 #include<string>
-#include<vector>
-#include<cmath>
-#include"particle.h"
 #include"detector.h"
 using std::string;
 using std::vector;
 
 void Detector::printInfo() const
   {
-    std::cout << "Detector type: " << detectorType << "\n" <<std::endl;
-    std::cout << "Status: " << (isOn ? "On" : "Off") << "\n" <<std::endl;
+    std::cout << "\nDetector type: " << detectorType <<std::endl;
+    std::cout << "Status: " << (isOn ? "On" : "Off") <<std::endl;
     std::cout << "Particles detected: " << countDetected << "\n" <<std::endl;
   }
 
@@ -20,18 +17,18 @@ void Detector::printInfo() const
     string particleType = particle.getParticleType();
     bool isDetected = false;
 
-    if (detectorType == "tracker")
+    if (detectorType == "Tracker")
     {
       if (particleType == "electron" || particleType == "anti-electron" ||
           particleType == "muon" || particleType == "anti-muon")
         {isDetected = true;}
     }
-    else if (detectorType == "calorimeter")
+    else if (detectorType == "Calorimeter")
     {
       if (particleType == "electron" || particleType == "anti-electron")
         {isDetected = true;}
     }
-    else if (detectorType == "muon chamber")
+    else if (detectorType == "Muon chamber")
     {
       if (particleType == "muon" || particleType == "anti-muon")
         {isDetected = true;}

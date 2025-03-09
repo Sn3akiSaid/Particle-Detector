@@ -3,9 +3,8 @@
 
 void Particle::printData() const
 {
-  std::cout.precision(8);
-  std::cout<<"Particle: [type, mass, beta, gamma, momentum, energy]=[ "<<particleType<<" , "
-                                                                      <<mass<<" , "
+  std::cout.precision(4);
+  std::cout<< "[" <<getParticleType()<< ", mass, beta, gamma, momentum, energy]=[ "<<mass<<" , "
                                                                       <<beta<<" , "
                                                                       <<gamma<<" , "
                                                                       <<momentum<<" , "

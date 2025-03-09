@@ -94,11 +94,11 @@ public:
   void setParticleType(const string &pType) {particleType = pType;}
   void setMass(double m)
   {
-    if (m<0)
+    if (m<0 || m>105.7)
     {
       throw std::invalid_argument("Mass cannot be negative.");
     }
-    mass - m;
+    mass = m;
     updateCalculations();
   }
   void setCharge(double c) {charge = c;}
@@ -111,8 +111,6 @@ public:
     velocity = v;
     updateCalculations();
   }
-  // Make sure you check input validity before changing something
-  // Hint: you can uDetector tracker("tracker", "On");se the input checking functions you used in assignment 1
 
   // Function to print info about a particle
   void printData() const;
